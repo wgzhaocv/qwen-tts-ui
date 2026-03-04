@@ -1,0 +1,18 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        TTS_API_URL: http://host.docker.internal:8002
+    ports:
+      - "4000:3000"
+    environment:
+      - TTS_API_URL=http://host.docker.internal:8002
+      - OLLAMA_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL=qwen3:30b
+    volumes:
+      - recordings:/app/public/recordings
+    restart: unless-stopped
+
+volumes:
+  recordings:

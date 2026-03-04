@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Qwen TTS フロントエンド
 
-## Getting Started
+Qwen3-TTS 音声合成サービス (localhost:8002) のフロントエンド UI。
 
-First, run the development server:
+## 機能
+
+- **音声合成 (TTS)** — テキストから音声を生成（49種の内蔵ボイス）
+- **ボイスクローン** — マイクで録音→参考音声として使用→その声でTTS生成
+- **ボイスデザイン** — 自然言語で声の特徴を記述して新しい声を生成
+- **ボイスライブラリ** — 参考音声の管理（保存・削除）
+- **ステータス** — モデルのロード状態・サービスの稼働状態
+
+## 技術スタック
+
+- Next.js 16 (App Router, TypeScript, Tailwind CSS v4)
+- shadcn/ui コンポーネント
+- Bun ランタイム
+- Docker (OrbStack)
+
+## 開発
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
 bun dev
+# http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+バックエンド (qwen-tts) が localhost:8002 で起動している必要があります。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## デプロイ (Docker)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+docker compose up -d
+# http://localhost:3000
+```
 
-## Learn More
+## 環境変数
 
-To learn more about Next.js, take a look at the following resources:
+| 変数 | デフォルト | 説明 |
+|------|-----------|------|
+| `TTS_API_URL` | `http://localhost:8002` | TTS バックエンドの URL |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## コアフロー: 録音→クローン
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. 「ボイスクローン」ページで録音ボタンを押す
+2. 3〜5秒の音声を録音
+3. （任意）名前を付けて保存
+4. テキストを入力して「クローン音声を生成」
+5. 生成された音声を再生・ダウンロード
